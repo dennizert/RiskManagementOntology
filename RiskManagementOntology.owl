@@ -1,0 +1,341 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://example.org/risk-ontology#"
+     xml:base="http://example.org/risk-ontology"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+
+    <owl:Ontology rdf:about="http://example.org/risk-ontology">
+        <rdfs:comment>Risk Management Ontology generated exactly per the user's specification (classes, object/datatype properties, individuals, axioms). Note: riskScore = probability * impact should be computed externally or via SWRL; here we classify HighRisk by score threshold and by rating.</rdfs:comment>
+    </owl:Ontology>
+
+    <!-- ############################ -->
+    <!-- ######### CLASSES ########## -->
+    <!-- ############################ -->
+
+    <!-- Core -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#Risk"/>
+    <owl:Class rdf:about="http://example.org/risk-ontology#Threat">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#Risk"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/risk-ontology#Opportunity">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#Risk"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/risk-ontology#Uncertainty">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#Risk"/>
+    </owl:Class>
+
+    <!-- Categories -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#RiskCategory"/>
+    <owl:Class rdf:about="http://example.org/risk-ontology#OperationalRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#RiskCategory"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/risk-ontology#FinancialRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#RiskCategory"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/risk-ontology#StrategicRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#RiskCategory"/>
+    </owl:Class>
+
+    <!-- Process -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#Process"/>
+    <owl:Class rdf:about="http://example.org/risk-ontology#IdentifyRisks">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#Process"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/risk-ontology#QualitativeRiskAnalysis">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#Process"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/risk-ontology#QuantitativeRiskAnalysis">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#Process"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/risk-ontology#PlanRiskResponses">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#Process"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/risk-ontology#MonitorRisks">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#Process"/>
+    </owl:Class>
+
+    <!-- Tool / Technique -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#ToolTechnique"/>
+
+    <!-- Response -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#RiskResponse"/>
+
+    <!-- Work products & others -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#WorkProduct"/>
+    <owl:Class rdf:about="http://example.org/risk-ontology#RiskRegister">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#WorkProduct"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/risk-ontology#RiskResponsePlan">
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#WorkProduct"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://example.org/risk-ontology#Input"/>
+    <owl:Class rdf:about="http://example.org/risk-ontology#Trigger"/>
+    <owl:Class rdf:about="http://example.org/risk-ontology#Role"/>
+    <owl:Class rdf:about="http://example.org/risk-ontology#Person"/>
+
+    <!-- Helper unions for ranges -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#PersonOrRole">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/risk-ontology#Person"/>
+                    <rdf:Description rdf:about="http://example.org/risk-ontology#Role"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/risk-ontology#InputOrWorkProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/risk-ontology#Input"/>
+                    <rdf:Description rdf:about="http://example.org/risk-ontology#WorkProduct"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- High risk helper classes -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#HighRisk"/>
+    <owl:Class rdf:about="http://example.org/risk-ontology#HighRiskByRating"/>
+    <owl:Class rdf:about="http://example.org/risk-ontology#HighRiskByScore"/>
+
+    <!-- ############################ -->
+    <!-- #### OBJECT PROPERTIES ##### -->
+    <!-- ############################ -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/risk-ontology#hasCategory">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://example.org/risk-ontology#RiskCategory"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/risk-ontology#hasOwner">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://example.org/risk-ontology#PersonOrRole"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/risk-ontology#hasTrigger">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://example.org/risk-ontology#Trigger"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/risk-ontology#treatedBy">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://example.org/risk-ontology#RiskResponse"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/risk-ontology#appliesTechnique">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Process"/>
+        <rdfs:range rdf:resource="http://example.org/risk-ontology#ToolTechnique"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/risk-ontology#usesInput">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Process"/>
+        <rdfs:range rdf:resource="http://example.org/risk-ontology#InputOrWorkProduct"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/risk-ontology#producesOutput">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Process"/>
+        <rdfs:range rdf:resource="http://example.org/risk-ontology#WorkProduct"/>
+    </owl:ObjectProperty>
+
+    <!-- ############################ -->
+    <!-- #### DATATYPE PROPERTIES ### -->
+    <!-- ############################ -->
+
+    <owl:DatatypeProperty rdf:about="http://example.org/risk-ontology#probability">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/risk-ontology#impact">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/risk-ontology#riskScore">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/risk-ontology#rating">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/risk-ontology#status">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/risk-ontology#detectedOn">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://example.org/risk-ontology#dueDate">
+        <rdfs:domain rdf:resource="http://example.org/risk-ontology#Risk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+
+    <!-- ############################ -->
+    <!-- ######### INDIVIDUALS ###### -->
+    <!-- ############################ -->
+
+    <!-- ToolTechnique individuals -->
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#MonteCarlo">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#ToolTechnique"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#SWOT">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#ToolTechnique"/>
+    </owl:NamedIndividual>
+
+    <!-- RiskResponse individuals -->
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#Avoid">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#RiskResponse"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#Mitigate">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#RiskResponse"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#Transfer">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#RiskResponse"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#Accept">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#RiskResponse"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#Exploit">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#RiskResponse"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#Share">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#RiskResponse"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#Enhance">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#RiskResponse"/>
+    </owl:NamedIndividual>
+
+    <!-- RiskCategory individuals (optional named instances of categories) -->
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#OperationalRiskCat">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#OperationalRisk"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#FinancialRiskCat">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#FinancialRisk"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#StrategicRiskCat">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#StrategicRisk"/>
+    </owl:NamedIndividual>
+
+    <!-- Risk examples (Threat subclass) -->
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#OperationalDelayRisk">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#Threat"/>
+        <hasCategory rdf:resource="http://example.org/risk-ontology#OperationalRiskCat"/>
+        <probability rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.6</probability>
+        <impact rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.8</impact>
+        <riskScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.48</riskScore>
+        <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</rating>
+        <status rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Open</status>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/risk-ontology#FinancialLossRisk">
+        <rdf:type rdf:resource="http://example.org/risk-ontology#Threat"/>
+        <hasCategory rdf:resource="http://example.org/risk-ontology#FinancialRiskCat"/>
+        <probability rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.7</probability>
+        <impact rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</impact>
+        <riskScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.63</riskScore>
+        <treatedBy rdf:resource="http://example.org/risk-ontology#Transfer"/>
+        <status rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Open</status>
+    </owl:NamedIndividual>
+
+    <!-- ############################ -->
+    <!-- ########## AXIOMS ########## -->
+    <!-- ############################ -->
+
+    <!-- PlanRiskResponses uses RiskRegister as input and produces RiskResponsePlan as output -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#PlanRiskResponses">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/risk-ontology#usesInput"/>
+                <owl:someValuesFrom rdf:resource="http://example.org/risk-ontology#RiskRegister"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/risk-ontology#producesOutput"/>
+                <owl:someValuesFrom rdf:resource="http://example.org/risk-ontology#RiskResponsePlan"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <!-- QuantitativeRiskAnalysis applies some MonteCarlo -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#QuantitativeRiskAnalysis">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://example.org/risk-ontology#appliesTechnique"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://example.org/risk-ontology#MonteCarlo"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <!-- High risk by rating: Risk AND rating = "High" -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#HighRiskByRating">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/risk-ontology#Risk"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/risk-ontology#rating"/>
+                        <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- High risk by score: Risk AND riskScore >= 0.5 -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#HighRiskByScore">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/risk-ontology#Risk"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/risk-ontology#riskScore"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- HighRisk ≡ HighRiskByRating ⊔ HighRiskByScore -->
+    <owl:Class rdf:about="http://example.org/risk-ontology#HighRisk">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/risk-ontology#HighRiskByRating"/>
+                    <rdf:Description rdf:about="http://example.org/risk-ontology#HighRiskByScore"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://example.org/risk-ontology#Risk"/>
+    </owl:Class>
+
+    <!-- FinancialLossRisk treatedBy Transfer already asserted on the individual -->
+
+</rdf:RDF>
